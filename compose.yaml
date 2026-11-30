@@ -1,0 +1,9 @@
+services:
+  sahaaya:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sahaaya-web
+    ports:
+      - "3000:80"
+    restart: unless-stopped

@@ -67,6 +67,8 @@ Rather than just answering prompts, Sahaaya guides every interaction through a c
 | **Voice Output (TTS)** | Web Speech API (`window.speechSynthesis`) | Multilingual spoken responses with configurable rate |
 | **Audio Feedback** | Web Audio API (`AudioContext`) | Gentle chime when wake word is detected |
 | **Persistence & Service Layer** | `localStorage` + `SahaayaBackendService` (`src/services/apiClient.ts`) | Client-side prototype persistence designed for future REST API integration |
+| **Analytics** | Vercel Web Analytics (`@vercel/analytics/react`) | Privacy-friendly page view analytics when deployed on Vercel |
+| **Containerization** | Docker & Docker Compose (`node:22-alpine`, `nginx:1.27-alpine`) | One-command reproducible production build and static serving |
 
 > **Note on Template Packages:** `package.json` also includes starter dependencies (`@google/genai`, `express`, `dotenv`, `motion`, `tsx`). In the current prototype, command parsing, text simplification, task guidance, and data storage run locally in the browser without external API calls or database servers.
 
@@ -75,14 +77,19 @@ Rather than just answering prompts, Sahaaya guides every interaction through a c
 ## Project Structure
 
 ```text
+├── .dockerignore                     # Excludes node_modules, dist, .git, and .env files from Docker builds
+├── compose.yaml                      # Docker Compose configuration (maps port 3000 -> 80)
+├── Dockerfile                        # Multi-stage build (Node 22 Vite build + Nginx 1.27 static server)
+├── nginx.conf                        # Nginx SPA routing and asset caching configuration
 ├── index.html                        # HTML entry point, metadata, and Google Fonts
 ├── metadata.json                     # App manifest and microphone permission metadata
 ├── package.json                      # Dependencies and npm scripts
+├── package-lock.json                 # Locked npm dependency tree
 ├── vite.config.ts                    # Vite + Tailwind v4 configuration
 └── src/
     ├── App.tsx                       # Root state, theme/language toolbar, oral wake-word loop
     ├── index.css                     # Tailwind v4 setup, dark variant, font scaling, focus rings
-    ├── main.tsx                      # React DOM mount
+    ├── main.tsx                      # React DOM mount + Vercel Web Analytics
     ├── types/
     │   └── sahaaya.ts                # Core TypeScript interfaces and command stage types
     ├── i18n/
@@ -115,11 +122,21 @@ Rather than just answering prompts, Sahaaya guides every interaction through a c
 ## Getting Started
 
 ### Prerequisites
-- **Node.js** (v18+ recommended)
-- **npm**
+- **Option A (Docker):** Docker & Docker Compose
+- **Option B (Local Node.js):** **Node.js** (v22+ recommended) and **npm**
 - A Chromium-based browser (such as Google Chrome or Microsoft Edge) for full **Web Speech API** (`SpeechRecognition` + `speechSynthesis`) support. Text input and all UI features work across modern browsers.
 
-### Installation & Local Development
+### Run with Docker (One Command)
+
+```bash
+git clone <your-repository-url>
+cd <repository-folder>
+docker compose up --build
+```
+
+Open **`http://localhost:3000`** in your browser (`localhost` is treated as a secure context, so microphone and `"Hey Sahaaya"` wake-word mode work).
+
+### Installation & Local Development (Without Docker)
 
 1. **Clone the repository**
    ```bash
