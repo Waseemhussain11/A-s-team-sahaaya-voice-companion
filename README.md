@@ -78,7 +78,7 @@ Rather than just answering prompts, Sahaaya guides every interaction through a c
 
 ```text
 ├── .dockerignore                     # Excludes node_modules, dist, .git, and .env files from Docker builds
-├── compose.yaml                      # Docker Compose configuration (maps port 3000 -> 80)
+├── docker-compose.yml                # Docker Compose configuration (maps port 3000 -> 80)
 ├── Dockerfile                        # Multi-stage build (Node 22 Vite build + Nginx 1.27 static server)
 ├── nginx.conf                        # Nginx SPA routing and asset caching configuration
 ├── index.html                        # HTML entry point, metadata, and Google Fonts
