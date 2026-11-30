@@ -1,0 +1,6 @@
+{
+  "name": "Sahaaya",
+  "description": "A voice-first AI companion that helps users understand messages, simplify text, get step-by-step guidance, and act safely with permission.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
